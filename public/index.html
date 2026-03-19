@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>✦ P2P Chat ✦</h2>
+            </div>
+
+            <div class="setup-form">
+                <input id="userName" type="text" placeholder="Your name..." />
+                <button id="connectWS">➥</button>
+            </div>
+
+            <div class="users-label">Connected Users</div>
+            <div class="users-list" id="usersList">
+                <div style="padding: 20px; text-align: center; color: #999; font-size: 13px;">
+                    No users connected yet
+                </div>
+            </div>
+
+
+            <div class="setup-form">
+                <input id="channelName" type="text" placeholder="Channel name..." />
+                <button id="addChannelBtn">✚</button>
+            </div>
+
+            <div class="users-label">Channels</div>
+            <div class="users-list" id="channelsList">
+                <div style="padding: 20px; text-align: center; color: #999; font-size: 13px;">
+                    No channels available
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CHAT AREA -->
+        <div class="main-chat">
+            <div class="chat-header">
+                <span id="selectedUser"></span>
+                <span id="selectedChannel"></span>
+                <!-- <span class="online-indicator" id="onlineIndicator" style="display: none;"></span> -->
+                <span id="rightMost">ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧</span>
+            </div>
+
+            <div class="chat-messages" id="chatLog">
+                <div class="empty-state">
+                    <p>Welcome to P2P Chat</p>
+                    <p style="font-size: 12px; margin-top: 8px;">Enter your username to start chatting</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input id="msgInput" type="text" placeholder="Type a message..." disabled />
+                <button id="sendBtn" disabled>➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+    <script>
+        // Enter key to send message
+        document.getElementById('msgInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                document.getElementById('sendBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>
